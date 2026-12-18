@@ -112,6 +112,18 @@ button {
   align-items: center;
   gap: 16px;
   min-width: 0;
+  overflow: hidden; /* Hide overflow to prevent scroll bars */
+}
+
+.about-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 1rem 0;
+}
+
+.about-section p {
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
 }
 
 .avatar {
