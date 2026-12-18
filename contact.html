@@ -2,59 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Contact - Vadym Denysenko</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get in Touch — Vadym Denysenko</title>
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
-  <!-- Top Navigation Bar -->
-  <div class="top-bar">
-    <div class="title-area"><h1>Contact</h1></div>
-    <div class="center-area"></div>
-    <nav class="nav-area">
-      <a href="index.html">About</a>
-      <a href="resume.html">Resume</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
+  <main class="contact-shell">
+    <div class="contact-topbar">
+      <a href="index.html" class="back-link">← Back</a>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-thumb" aria-hidden="true"></span>
+        <span class="theme-icon icon-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </span>
+        <span class="theme-icon icon-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
 
-  <!-- Main Content Container -->
-  <main class="container">
     <div class="page-box">
-      <h2>Let's Talk</h2>
-      <p>Have a question or want to work together? Fill out the form below and I'll get back to you as soon as possible.</p>
+      <h1>Get in Touch</h1>
+      <p>Have a question or want to connect? Send a message below and I'll get back to you soon.</p>
 
       <!-- Formspree Form -->
       <form action="https://formspree.io/f/mldnpzde" method="POST" class="contact-form">
-
-        <!-- Name Field -->
         <div class="form-group">
-          <label for="name">Your Name:</label>
+          <label for="name">Your Name</label>
           <input type="text" id="name" name="name" required />
         </div>
 
-        <!-- Email Field -->
         <div class="form-group">
-          <label for="email">Your Email:</label>
+          <label for="email">Your Email</label>
           <input type="email" id="email" name="email" required />
         </div>
 
-        <!-- Message Field -->
         <div class="form-group">
-          <label for="message">Message:</label>
-          <textarea id="message" name="message" rows="8" required></textarea>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
         </div>
 
-        <!-- Submit Button -->
         <div class="form-submit">
           <button type="submit" class="action-button">Send Message</button>
         </div>
       </form>
     </div>
   </main>
-
-  <footer>
-    <p>© 2025 Vadym Denysenko</p>
-  </footer>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

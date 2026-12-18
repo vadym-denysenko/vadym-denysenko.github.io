@@ -1,82 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Vadym Denysenko - Software Engineer</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vadym Denysenko — Software Engineer</title>
+  <link rel="stylesheet" href="style.css?v=4" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB4SS1134K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-VB4SS1134K');
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VB4SS1134K');
+  </script>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="title-area"><h1>About Me</h1></div>
-    <div class="center-area">
-      <!-- No button needed in the center on the main page -->
-    </div>
-    <nav class="nav-area">
-      <a href="index.html">About</a>
-      <a href="resume.html">Resume</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <div class="page-shell">
+    <!-- Minimal Apple-like Profile Header -->
+    <header class="profile-header">
+      <div class="profile-identity">
+        <img src="images/profile-pic.jpeg" alt="Vadym Denysenko" class="avatar" />
+        <div class="profile-meta">
+          <h1>Vadym Denysenko</h1>
+          <p>Software Engineer at <a href="https://usa.visa.com/" target="_blank" rel="noopener noreferrer" class="subtle-link">Visa</a> · Seattle, WA</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-thumb" aria-hidden="true"></span>
+        <span class="theme-icon icon-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </span>
+        <span class="theme-icon icon-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- Free-flowing Bento Grid -->
+    <main class="bento-grid" aria-label="Personal showcase">
+      <!-- 1. Intro / Bio Card (1x1) -->
+      <article class="card card-text col-1 row-1">
+        <p class="bio-copy">
+          Hey, I'm Vadym. A Seattle-based engineer turning complex data and AI infrastructure into fast, reliable systems.
+        </p>
+      </article>
+
+      <!-- 2. Experience Snapshot Card (2x1, top-center for immediate visibility) -->
+      <article class="card card-highlight col-2-3 row-1">
+        <div class="card-eyebrow">Experience</div>
+        <h2 class="card-heading">Building &amp; scaling enterprise AI platforms</h2>
+        <p class="card-subcopy">
+          Software Engineer at <a href="https://usa.visa.com/" target="_blank" rel="noopener noreferrer" class="subtle-link"><strong>Visa</strong></a>, scaling an agentic AI platform from 0 to 220,000+ monthly MCP calls. Previously Data Platform at <a href="https://inrix.com/" target="_blank" rel="noopener noreferrer" class="subtle-link"><strong>INRIX</strong></a>.
+        </p>
+        <button type="button" class="inline-action" data-open-resume>
+          Open career timeline →
+        </button>
+      </article>
+
+      <!-- 3. Connect on LinkedIn Card (1x1, top-right primary CTA) -->
+      <a
+        href="https://www.linkedin.com/in/vadym-denysenko-95aa52208/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card-link col-4 row-1"
+      >
+        <div class="brand-tile brand-linkedin">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </div>
+        <div class="link-title">Connect on LinkedIn</div>
+        <span class="domain-pill">linkedin.com ↗</span>
+      </a>
+
+      <!-- 4. Resume Timeline Trigger Card (1x1, row 2 left) -->
+      <button
+        type="button"
+        class="card card-link card-button col-1 row-2"
+        id="openResumeBtn"
+        aria-haspopup="dialog"
+        aria-controls="resumeModal"
+      >
+        <div class="brand-tile brand-resume">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </div>
+        <div class="link-title">Resume &amp; Timeline</div>
+        <span class="domain-pill">View timeline ↗</span>
+      </button>
+
+      <!-- 5. Square Get in Touch Card (1x1, row 2) -->
+      <a href="contact.html?v=2" class="card card-link col-2 row-2">
+        <div class="brand-tile brand-contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div class="link-title">Get in Touch</div>
+        <span class="domain-pill">Say hello ↗</span>
+      </a>
+
+      <!-- 6. Education Card with UW Allen School Tile (1x1, row 2) -->
+      <a
+        href="https://www.cs.washington.edu/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card-link col-3 row-2"
+      >
+        <div class="brand-tile brand-uw">
+          <img src="images/uw-w.png" alt="University of Washington" />
+        </div>
+        <div class="link-title">University of Washington</div>
+        <span class="domain-pill">B.S. CS '24 ↗</span>
+      </a>
+
+      <!-- 7. Maui Hike Photo Card (1x2 tall, right column) -->
+      <figure class="card card-photo col-4 row-2-3">
+        <img src="images/travel/maui-hike.jpg" alt="Hiking Haleakalā crater trail in Maui" loading="eager" />
+        <figcaption class="photo-pill"><span class="pill-emoji">🌋</span><span>Haleakalā, Maui · Sep 2026</span></figcaption>
+      </figure>
+
+      <!-- 8. Prague Photo Card (1x2 tall, left column) -->
+      <figure class="card card-photo photo-prague col-1 row-3-4">
+        <img src="images/travel/prague-aug-2026.jpg" alt="Vadym on the Vltava River in Prague" loading="lazy" />
+        <figcaption class="photo-pill"><span class="pill-emoji">🇨🇿</span><span>Prague · Aug 2026</span></figcaption>
+      </figure>
+
+      <!-- 9. Expanded Full Stack Card (2x1) -->
+      <article class="card card-text col-2-3 row-3">
+        <div class="card-eyebrow">Full Stack</div>
+        <div class="stack-pills">
+          <span>Python</span>
+          <span>Java</span>
+          <span>TypeScript</span>
+          <span>SQL</span>
+          <span>ETL / ELT Pipelines</span>
+          <span>Valkey</span>
+          <span>Apache Spark</span>
+          <span>API &amp; MCP development</span>
+          <span>AWS</span>
+          <span>Azure</span>
+          <span>Terraform</span>
+          <span>Docker</span>
+          <span class="stack-more">&amp; more</span>
+        </div>
+      </article>
+
+      <!-- 11. Maui Sunset Turtles Wide Photo Card (2x1) -->
+      <figure class="card card-photo photo-sunset col-2-3 row-4">
+        <img src="images/travel/maui-sep-2026.jpg" alt="Sea turtles resting on a Maui beach at sunset" loading="eager" />
+        <figcaption class="photo-pill"><span class="pill-emoji">🐢</span><span>Maui sunset · Sep 2026</span></figcaption>
+      </figure>
+
+      <!-- 12. Travel Hobby Card (1x1) -->
+      <article class="card card-text card-soft col-4 row-4">
+        <div class="card-eyebrow">Outside Work</div>
+        <p class="bio-copy-sm">
+          Always planning the next trip. Hiking volcanic craters, wandering historic cities, and chasing coastal sunsets.
+        </p>
+      </article>
+    </main>
   </div>
 
-  <main class="container">
-    <!-- Left: Profile Card -->
-    <aside class="profile-card">
-      <img src="images/profile-pic.jpeg" alt="Vadym Denysenko" class="profile-pic">
-      <h2>Vadym Denysenko</h2>
-      <p>Software Engineer</p>
-      <p>📍 Seattle, WA, United States</p>
-      <div class="contact-info">
-        <p>
-          <a href="https://www.linkedin.com/in/vadym-denysenko-95aa52208/" target="_blank" rel="noopener noreferrer" class="linkedin-link">
-            <img src="images/linkedin.svg" alt="LinkedIn" class="linkedin-icon"> LinkedIn
+  <!-- Resume Timeline Modal Pop-up -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">Curriculum Vitae</div>
+          <h2 id="resumeModalTitle">Career Timeline</h2>
+        </div>
+        <div class="modal-actions">
+          <a href="Vadym_Denysenko_Resume.pdf" download="Vadym_Denysenko_Resume.pdf" class="download-btn" id="downloadResumeBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Resume
           </a>
-        </p>
-        <p>
-          <a href="https://github.com/vadym-denysenko" target="_blank" rel="noopener noreferrer" class="github-link">
-            <img src="images/github.svg" alt="GitHub" class="github-icon" /> GitHub
-          </a>
-        </p>
+          <button type="button" class="close-btn" id="closeResumeBtn" aria-label="Close resume timeline">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Button Container -->
-      <div class="contact-me">
-        <a href="contact.html" class="action-button">Let’s Talk</a>
+      <div class="modal-body">
+        <div class="timeline">
+          <div class="timeline-entry is-current">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>
+                  Software Engineer – AI Platform Architecture ·
+                  <a href="https://usa.visa.com/" target="_blank" rel="noopener noreferrer" class="subtle-link">Visa</a>
+                </h3>
+                <span class="timeline-date">Apr 2026 – Present</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Architected backend infrastructure for an enterprise agentic AI platform serving <strong>220,000+ monthly MCP calls</strong> across Visa Value-Added Services.</li>
+                <li>Engineered <strong>Apache Airflow</strong> pipelines migrating Hadoop to <strong>ClickHouse</strong> for <strong>15x faster reads</strong> with LLM-powered schema-drift detection and Semantic Data Model sync.</li>
+                <li>Cut average MCP tool-call latency by <strong>73%</strong> using async I/O and a <strong>Valkey</strong> caching layer while enriching governed entity metadata.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-entry">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>
+                  Software Engineer – Data Platform ·
+                  <a href="https://inrix.com/" target="_blank" rel="noopener noreferrer" class="subtle-link">INRIX</a>
+                </h3>
+                <span class="timeline-date">Sep 2024 – Apr 2026</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Built a scalable <strong>Java / Dropwizard</strong> microservice on <strong>AWS EKS</strong> to centrally track long-running data jobs across engineering.</li>
+                <li>Led scaling and cost optimization across <strong>AWS ElastiCache &amp; ECS</strong>, cutting annual AWS spend by <strong>$70,000</strong>; refactored a Node.js SaaS Parquet download service into <strong>Python</strong>.</li>
+                <li>Parallelized SQL extraction and added Java binary compression, reducing pipeline processing time by <strong>35%</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-entry">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Research Assistant – Security &amp; Privacy Lab · University of Washington</h3>
+                <span class="timeline-date">Oct 2023 – Jun 2024</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Built an automated <strong>Python, SQLAlchemy &amp; PostgreSQL</strong> pipeline ingesting ad batches for the Public Interest Ad Archive.</li>
+                <li>Designed <strong>FastAPI</strong> REST endpoints enabling full-text search across <strong>72,000+ ads</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-entry">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>
+                  DevOps Engineer Intern ·
+                  <a href="https://inrix.com/" target="_blank" rel="noopener noreferrer" class="subtle-link">INRIX</a>
+                </h3>
+                <span class="timeline-date">Jun 2023 – Sep 2023</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Built <strong>Terraform &amp; GitHub Actions</strong> CI/CD pipelines for centralized AWS IAM role management and a <strong>Python/boto3</strong> IAM security auditing tool.</li>
+                <li>Automated containerized Node.js deployments on <strong>AWS ECS</strong>, reducing running costs by <strong>48%</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-meta">
+          <div class="meta-group">
+            <h4>Education</h4>
+            <p><strong>University of Washington</strong> — B.S. Computer Science, Minor in Business Administration (2022–2024)</p>
+            <p><strong>Bellevue College</strong> — Associate in Arts and Sciences (2020–2022)</p>
+          </div>
+          <div class="meta-group">
+            <h4>Certifications</h4>
+            <div class="cert-pills">
+              <a href="https://www.credly.com/badges/07325deb-011c-4d1a-8b3c-3851a367d52c" target="_blank" rel="noopener noreferrer">AWS Solutions Architect</a>
+              <a href="https://www.credly.com/badges/43407895-d367-4b8d-9c5c-219d5fb6d034" target="_blank" rel="noopener noreferrer">AWS Developer</a>
+              <a href="https://learn.microsoft.com/en-us/users/vadymdenysenko-6671/credentials/5a20513369247b1d" target="_blank" rel="noopener noreferrer">Azure Fundamentals</a>
+            </div>
+          </div>
+        </div>
       </div>
-    </aside>
+    </div>
+  </div>
 
-    <!-- Right: About Section -->
-    <section class="about-section">
-            <h2>Hey There👋🏼</h2>
-            <p>
-              I'm Vadym, a software engineer with experience primarily focused on building robust backend systems and managing cloud infrastructure. I love working with data-intensive applications and crafting efficient API interactions.
-            </p>
-            <p>
-              Currently, I'm part of the data platform team at <a href="https://inrix.com/" target="_blank" rel="noopener noreferrer"><strong>INRIX</strong></a>, a company recognized for its innovations in intelligent mobility. Here, I'm developing and enhancing core data infrastructure and APIs, aimed at ensuring our systems are both highly scalable and performant.
-            </p>
-            <p>
-              Prior to my current role, I gained valuable experience as an undergraduate research assistant at the <a href="https://seclab.cs.washington.edu/" target="_blank" rel="noopener noreferrer"><strong>University of Washington's Security & Privacy Lab</strong></a>. Under the guidance of Professor Franziska Roesner, I engaged in projects that involved web scraping and crawling to gather extensive data on the web advertisement ecosystem. This data was subsequently stored and organized within a database to facilitate detailed analysis of problematic content. This work was instrumental in developing my skills in data acquisition, database management, and systematic problem-solving.
-            </p>
-            <p>
-              I am always interested in exploring new engineering challenges, especially those at the intersection of large-scale data processing, API development, and cloud architecture optimization. 
-            </p>
-            <p>
-              If my background aligns with your needs or interests, I'd be happy to connect. Please feel free to reach out via the "Let's Talk" button or through LinkedIn.
-            </p>
-          </section>
-  </main>
-
-  <footer>
-    <p>© 2025 Vadym Denysenko</p>
-  </footer>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
